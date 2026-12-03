@@ -746,6 +746,64 @@ img.noimg{opacity:0}
 
 .tabs a{letter-spacing:.06em;font-size:.58rem}
 </style>
+<style>
+.afgo-bible{--ab-fs:1rem;--navy:#011331;--gold:#E6B558;--gold2:#A97E2C;--ivory:#FAF3E2;font-family:Inter,system-ui,sans-serif;color:#1b2840;max-width:980px;margin:0 auto}
+.afgo-bible *{box-sizing:border-box}
+.afgo-bible-load,.ab-wait{padding:30px;text-align:center;color:#5a6679}
+.ab-bar,.ab-bar2{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.ab-bar{background:var(--navy);padding:18px;border-top:3px solid var(--gold)}
+.ab-bar2{padding:12px 18px;background:#fff;border:1px solid rgba(1,19,49,.1);border-top:0;justify-content:space-between}
+.ab-f{display:flex;flex-direction:column;gap:5px;flex:1 1 150px;min-width:0}
+.ab-fb{flex:1.4 1 190px}.ab-fc{flex:.5 1 90px}.ab-fg{flex:1 1 150px}
+.ab-f span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ab-bar2 .ab-f span{color:var(--gold2)}
+.ab-f select,.ab-f input{width:100%;height:44px;padding:0 12px;border:1px solid rgba(1,19,49,.25);border-radius:0;background:#fff;color:var(--navy);font:inherit;font-size:15px}
+.ab-fcmp{flex:0 1 280px}
+.ab-tools{display:flex;gap:8px}
+.ab-tools button{height:40px;min-width:46px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;border-radius:0;transition:.2s}
+.ab-tools button:hover{background:var(--navy);color:#fff}
+.ab-pick{background:#fff;border:1px solid rgba(1,19,49,.1);border-top:0;padding:0 18px}
+.ab-pick summary{cursor:pointer;padding:13px 0;font-weight:600;color:var(--navy);list-style:none}
+.ab-pick summary::before{content:"\25B6";display:inline-block;margin-right:9px;font-size:11px;color:var(--gold2);transition:.2s}
+.ab-pick[open] summary::before{transform:rotate(90deg)}
+.ab-chs,.ab-vss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0 14px}
+.ab-chs b,.ab-vss b{width:100%;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.ab-chb,.ab-vb{min-width:40px;height:36px;padding:0 8px;border:1px solid rgba(1,19,49,.18);background:#fff;color:var(--navy);cursor:pointer;font:inherit;font-size:14px;border-radius:0;transition:.15s}
+.ab-chb:hover,.ab-vb:hover{background:var(--gold);border-color:var(--gold)}
+.ab-chb.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ab-read{background:var(--ivory);border:1px solid rgba(1,19,49,.1);border-top:0;padding:34px 38px;min-height:320px}
+.ab-title{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,4vw,38px);color:var(--navy);margin:0 0 18px;font-weight:600;line-height:1.2}
+.ab-text{font-family:Georgia,'Times New Roman',serif;font-size:calc(var(--ab-fs)*1.18);line-height:1.85;color:#1b2840}
+.ab-vs{cursor:pointer;border-radius:2px;transition:background .15s}
+.ab-vs:hover{background:rgba(230,181,88,.18)}
+.ab-vs.on{background:rgba(230,181,88,.42);box-shadow:0 0 0 3px rgba(230,181,88,.42)}
+.ab-text sup{font-family:Inter,sans-serif;font-size:.62em;font-weight:700;color:var(--gold2);margin-right:4px;vertical-align:super}
+.ab-two .ab-row{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:0 0 12px;padding:6px 0;border-bottom:1px solid rgba(1,19,49,.07)}
+.ab-two .ab-row p{margin:0}
+.ab-two .ab-head{border-bottom:2px solid var(--gold);background:var(--ivory);font-family:Inter,sans-serif;color:var(--navy);z-index:1}
+.ab-nav{display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid rgba(1,19,49,.1);border-top:0;padding:14px 18px}
+.ab-nav button,.ab-sel button{height:44px;padding:0 20px;border:0;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:0;transition:.2s}
+.ab-nav button:hover,.ab-sel button:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.ab-sel{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;background:var(--navy);color:#fff;padding:12px 16px;border-left:4px solid var(--gold);box-shadow:0 8px 24px rgba(1,19,49,.3)}
+.ab-sel[hidden]{display:none}
+.ab-selt{flex:1 1 180px;font-family:Cinzel,Georgia,serif;font-size:15px}
+.ab-sel button{background:rgba(255,255,255,.12);height:38px;padding:0 14px}
+.ab-note{font-size:13px;color:#6a7488;text-align:center;margin:14px 0 0}
+.ab-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:99999;border-left:3px solid var(--gold)}
+.ab-toast.on{opacity:1;transform:translateX(-50%)}
+.afgo-bible select:focus,.afgo-bible input:focus,.afgo-bible button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+@media(max-width:767px){.ab-bar{padding:14px}.ab-read{padding:22px 16px}.ab-two .ab-row{gap:12px}.ab-nav button{padding:0 10px;font-size:12px;flex:1}.ab-fcmp{flex:1 1 100%}.ab-tools{width:100%}.ab-tools button{flex:1}.ab-fb{flex:1 1 100%}.ab-fc{flex:1 1 40%}.ab-fg{flex:1 1 50%}}
+
+.afgo-pm{display:flex;flex-direction:column;gap:8px}.afgo-pmo{display:flex!important;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(1,19,49,.18);background:#fff;cursor:pointer;font-weight:500;text-transform:none!important;letter-spacing:0!important;font-size:15px!important;color:#011331!important;transition:.2s;margin:0!important}
+.afgo-pmo:hover{border-color:#E6B558}.afgo-pmo input{-webkit-appearance:radio!important;appearance:auto!important;padding:0!important;border:0!important;box-shadow:none!important;width:18px!important;height:18px!important;min-height:0!important;accent-color:#011331;margin:0;flex:none}.afgo-pmo:has(input:checked){border-color:#011331;box-shadow:inset 3px 0 0 #E6B558}
+.afgo-pmh{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#011331}.afgo-pnote{color:#5a6679;font-size:13px}.afgo-payinfo{text-align:left;background:#FAF3E2;border-left:3px solid #E6B558;padding:12px 14px;margin:10px 0;font-size:.95rem;line-height:1.6}
+.afgo-nl{display:flex;max-width:420px;width:100%}.afgo-nl input{flex:1;min-width:0;height:46px;padding:0 12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:0;font:inherit}
+.afgo-nl input::placeholder{color:#c9d2e3}.afgo-nl button{height:46px;padding:0 18px;border:0;background:#E6B558;color:#011331;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;cursor:pointer;border-radius:0;transition:.2s}.afgo-nl button:hover{background:#fff}
+.afgo-nlmsg{margin:.5rem 0 0;font-size:.85rem;color:#E6B558;min-height:1em}
+
+.screen[data-r="bible"] .afgo-bible{margin:0 -2px}.screen[data-r="bible"] .ab-bar{padding:14px}.screen[data-r="bible"] .ab-read{padding:20px 14px}
+.afgo-nlbox{background:#011331;color:#fff;padding:18px;margin:14px 16px}.afgo-nlbox b{font-family:Cinzel,serif;display:block;margin-bottom:4px}.afgo-nlbox p{margin:0 0 10px;font-size:.9rem;color:#c9d2e3}
+</style>
 </head>
 <body>
 <div class="stage">
@@ -916,6 +974,11 @@ img.noimg{opacity:0}
         </div>
       </section>
 
+      <!-- BIBLE -->
+      <section class="screen lt" data-r="bible">
+        <div class="afgo-bible" data-lazy data-base="bible/data/" data-hash="#/bible/" data-site="Apostle Fatoki Global Outreach Inc."><p class="afgo-bible-load">Loading the Bible…</p></div>
+      </section>
+
       <!-- MORE -->
       <section class="screen lt" data-r="more">
         <div class="prof"><img data-sym alt=""><div><b>Apostle Fatoki Global Outreach Inc.</b><small>Transforming Lives Through Christ</small></div></div>
@@ -925,6 +988,7 @@ img.noimg{opacity:0}
           <a href="#/events"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Events</span><i class="chev"></i></a>
           <a href="#/school"><svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg><span>School of Ministry</span><i class="chev"></i></a>
           <a href="#/books"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg><span>Books</span><i class="chev"></i></a>
+          <a href="#/bible"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M12 7v7M9 10h6"/></svg><span>Bible</span><i class="chev"></i></a>
           <a href="#/gallery"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg><span>Gallery</span><i class="chev"></i></a>
           <a href="#" data-install><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Install the App</span><i class="chev"></i></a>
           <a href="#/involved"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.5 5 6"/></svg><span>Get Involved</span><i class="chev"></i></a>
@@ -939,6 +1003,7 @@ img.noimg{opacity:0}
         <div class="grp">Follow Us</div>
         <div class="social"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15.1V8.9l5.7 3.1z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4A3.3 3.3 0 0 1 4.8 19c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.6 5.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a></div>
         <p class="credit">&copy; <span class="yr"></span> Apostle Fatoki Global Outreach Inc. All rights reserved.<br>Developed and designed by Funui Donard</p>
+        <div class="afgo-nlbox"><b>Stay Connected</b><p>News, events and encouragement in your inbox.</p><form class="afgo-nl" novalidate><label for="nlE" style="position:absolute;left:-9999px">Email address</label><input id="nlE" type="email" required placeholder="Your email address" autocomplete="email"><button type="submit">Join</button></form><p class="afgo-nlmsg" role="status"></p></div>
       </section>
 
       <!-- SEARCH -->
@@ -1149,12 +1214,24 @@ img.noimg{opacity:0}
   var PROGS=[["Certificate in Ministry Foundations","Core teaching for every believer called to serve."],["Diploma in Apostolic Leadership","Leadership training for those who lead in ministry."],["School of the Prophetic","Teaching on the prophetic ministry from Scripture."],["Evangelism & Missions Training","Preparing believers to reach people and nations."],["Leadership & Church Administration","Skills for running a church well."]];
   var TEAMS=[["Crusade Team","Help organise and serve at crusades and outreach events.",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],["Prayer Team","Stand with the ministry in prayer for every service and event.",'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>'],["Media Team","Serve with cameras, livestream, editing and social media.",'<rect x="3" y="5" width="18" height="12"/><path d="M8 21h8M12 17v4"/>'],["Ushers & Protocol","Welcome guests and help services run in order.",'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/>'],["Worship Team","Lead the congregation in praise and worship.",'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>']];
 
+
+  function afgoPayResult(method,total,ref){var amt=money(total);
+    if(method==='zelle')return{t:'Order '+ref+' Received',h:'<div class="afgo-payinfo"><b>Pay with Zelle</b><br>Send '+amt+' with Zelle to: yourname@email.com<br>Write your order number <b>'+ref+'</b> in the Zelle note.</div>Your order is confirmed once payment is received. We have emailed you these details.'};
+    if(method==='cashapp')return{t:'Order '+ref+' Received',h:'<div class="afgo-payinfo"><b>Pay with Cash App</b><br>Send '+amt+' with Cash App to: $ApostleFatoki<br>Write your order number <b>'+ref+'</b> in the Cash App note.</div>Your order is confirmed once payment is received. We have emailed you these details.'};
+    var w=method==='card'?'the secure Stripe card page':'PayPal';
+    return{t:'Payment Received',h:'Thank you! Your payment of '+amt+' is confirmed. Your order number is <b>'+ref+'</b>. A confirmation has been sent to your email.<div class="afgo-payinfo" style="font-size:.85rem">Demo: on the live site this step opens '+w+' and the order is marked paid only after the payment is checked.</div>'}}
+  function afgoRef(){return 'AFGO-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+  var AFGO_PM='<div class="afgo-pm"><span class="afgo-pmh">Payment method</span><label class="afgo-pmo"><input type="radio" name="afgoPay" value="card" checked><span>Card, Apple Pay or Google Pay</span></label><label class="afgo-pmo"><input type="radio" name="afgoPay" value="paypal"><span>PayPal</span></label><label class="afgo-pmo"><input type="radio" name="afgoPay" value="zelle"><span>Zelle</span></label><label class="afgo-pmo"><input type="radio" name="afgoPay" value="cashapp"><span>Cash App</span></label><small class="afgo-pnote">Your order is confirmed once payment is received.</small></div>';
+
+  /* Email sign-up (demo: no emails are stored) */
+  Array.prototype.slice.call(document.querySelectorAll('form.afgo-nl')).forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=f.querySelector('input'),m=f.parentNode.querySelector('.afgo-nlmsg');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)){m.textContent='Please enter a valid email address.';return}f.reset();m.textContent='Thank you! You are subscribed.'})});
   /* Router */
   var TABS=['home','sermons','live','give','books','more'];
-  var TITLES={about:'About Us',gallery:'Gallery',events:'Events',school:'School of Ministry',books:'Books',involved:'Get Involved',prayer:'Prayer Request',contact:'Contact Us',search:'Search'};
+  var TITLES={about:'About Us',gallery:'Gallery',events:'Events',school:'School of Ministry',books:'Books',involved:'Get Involved',prayer:'Prayer Request',contact:'Contact Us',search:'Search',bible:'Bible'};
   var prev='home',hist=[];
   function route(){
-    var r=(location.hash.replace(/^#\/?/,'')||'home');if(!$('.screen[data-r="'+r+'"]'))r='home';
+    var r=(location.hash.replace(/^#\/?/,'')||'home').split('/')[0];if(r==='bible'&&window.AFGOBible)setTimeout(function(){AFGOBible.boot(true)},0);if(!$('.screen[data-r="'+r+'"]'))r='home';
     var tab=TABS.indexOf(r)>-1,cur=$('.screen[data-r="'+r+'"]');
     $$('.screen').forEach(function(s){s.classList.remove('on','fromL','tab')});
     cur.classList.add('on');if(tab)cur.classList.add('tab');else if(hist.indexOf(r)<0&&TABS.indexOf(prev)<0&&false)cur.classList.add('fromL');
@@ -1358,10 +1435,12 @@ img.noimg{opacity:0}
         '<div class="ctot"><span>Subtotal</span><b>'+money(cTotal())+'</b></div><button class="btn btn-gold btn-full" id="goCo">Checkout</button><button class="btn btn-line btn-full" data-csx style="margin-top:.55rem">Continue Shopping</button>'}
     function openCart(){cartOpen=true;openSheet(cartHTML())}
     function openCo(){cartOpen=false;var n=cCount();
-      openSheet(head('Checkout',n+(n===1?' item':' items')+' | '+money(cTotal()))+'<div class="osum"><div><b class="t">'+cOrderText()+'</b><small>Total '+money(cTotal())+'</small></div></div><form class="f" id="coF" novalidate><div class="fl"><label for="oN">Full name</label><input id="oN" required autocomplete="name"></div><div class="fl"><label for="oE">Email</label><input id="oE" type="email" required autocomplete="email"></div><div class="fl"><label for="oP">Phone</label><input id="oP" type="tel" required autocomplete="tel"></div><div class="fl"><label for="oA">Delivery address</label><textarea id="oA" required style="min-height:80px" autocomplete="street-address"></textarea></div><div class="fl"><label for="oC">Country</label><input id="oC" required autocomplete="country-name"></div><div class="fl"><label for="oT">Order notes (optional)</label><textarea id="oT" style="min-height:70px"></textarea></div><button class="btn btn-gold btn-full" type="submit">Place Order</button></form>');
-      var f=$('#coF');f.addEventListener('submit',function(){okOrder=$$('[required]',f).every(function(i){return i.value.trim()&&(i.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value))})});
-      hook(f,'Thank you for your order. Our team will contact you with payment and delivery details.',true);
-      f.addEventListener('submit',function(){if(okOrder){okOrder=false;CART=[];cSave()}})}
+      openSheet(head('Checkout',n+(n===1?' item':' items')+' | '+money(cTotal()))+'<div class="osum"><div><b class="t">'+cOrderText()+'</b><small>Total '+money(cTotal())+'</small></div></div><form class="f" id="coF" novalidate><div class="fl"><label for="oN">Full name</label><input id="oN" required autocomplete="name"></div><div class="fl"><label for="oE">Email</label><input id="oE" type="email" required autocomplete="email"></div><div class="fl"><label for="oP">Phone</label><input id="oP" type="tel" required autocomplete="tel"></div><div class="fl"><label for="oA">Delivery address</label><textarea id="oA" required style="min-height:80px" autocomplete="street-address"></textarea></div><div class="fl"><label for="oC">Country</label><input id="oC" required autocomplete="country-name"></div><div class="fl"><label for="oT">Order notes (optional)</label><textarea id="oT" style="min-height:70px"></textarea></div>'+AFGO_PM+'<button class="btn btn-gold btn-full" type="submit" style="margin-top:.8rem">Continue to Payment</button></form>');
+      var f=$('#coF');f.addEventListener('submit',function(e){e.preventDefault();var ok=true,first=null;
+        $$('[required]',f).forEach(function(i){var bad=!i.value.trim()||(i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value));i.closest('.fl').classList.toggle('err',bad);if(bad){ok=false;first=first||i}});
+        if(!ok){toast('Please fill in the highlighted fields');first.focus();return}
+        var pm=f.querySelector('input[name=afgoPay]:checked').value,tot=cTotal(),ref=afgoRef(),b=f.querySelector('[type=submit]');b.disabled=true;b.textContent='Please wait…';
+        setTimeout(function(){var r=afgoPayResult(pm,tot,ref);CART=[];cSave();openSheet('<div class="thx"><img src="'+SYM+'" alt=""><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3>'+r.t+'</h3><i class="dv"></i><p>'+r.h+'</p><p class="bl">God bless you.</p><button class="btn btn-gold btn-full x">Done</button></div>')},pm==='card'||pm==='paypal'?1200:300)})}
     cartUI=function(){var n=cCount();$('#cBadge').textContent=n;$('#cartBtn').classList.toggle('has',n>0);$('#cbar').classList.toggle('has',n>0);$('#cbarN').textContent=n+(n===1?' item':' items');$('#cbarT').textContent=money(cTotal());
       $$('[data-add]').forEach(function(a){if(a.dataset.feat)return;var on=!!cFind(+a.dataset.add);a.textContent=on?'In Cart':'Add';a.classList.toggle('inc',on)});
       if(cartOpen&&$('#sheet').classList.contains('on'))$('#sheetBody').innerHTML=cartHTML()};
@@ -1509,6 +1588,182 @@ img.noimg{opacity:0}
 
   route();
 })();
+</script>
+<script>
+/* AFGO Bible reader */
+(function () {
+  'use strict';
+  var cache = {}, idxP = {};
+  function $(el, s) { return el.querySelector(s); }
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function load(url) { return cache[url] || (cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); })); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem('afgobible_' + k); localStorage.setItem('afgobible_' + k, v); } catch (e) {} return null; }
+
+  var OT = 39;
+  var ALIAS = { gen: 1, ge: 1, ex: 2, exo: 2, exod: 2, lev: 3, le: 3, num: 4, nu: 4, deut: 5, dt: 5, de: 5, josh: 6, jos: 6, judg: 7, jdg: 7, ru: 8, '1sam': 9, '1sa': 9, '2sam': 10, '2sa': 10, '1ki': 11, '1kgs': 11, '2ki': 12, '2kgs': 12, '1chr': 13, '1ch': 13, '2chr': 14, '2ch': 14, ezr: 15, neh: 16, est: 17, es: 17, jb: 18, ps: 19, psa: 19, psalm: 19, pss: 19, prov: 20, pr: 20, pro: 20, eccl: 21, ecc: 21, eccles: 21, song: 22, sos: 22, ss: 22, songofsongs: 22, isa: 23, is: 23, jer: 24, je: 24, lam: 25, ezek: 26, eze: 26, dan: 27, da: 27, hos: 28, joe: 29, am: 30, oba: 31, ob: 31, jon: 32, mic: 33, nah: 34, na: 34, hab: 35, zeph: 36, zep: 36, hag: 37, zech: 38, zec: 38, mal: 39, matt: 40, mt: 40, mat: 40, mk: 41, mar: 41, lk: 42, luk: 42, jn: 43, joh: 43, ac: 44, rom: 45, ro: 45, '1cor': 46, '1co': 46, '2cor': 47, '2co': 47, gal: 48, eph: 49, phil: 50, php: 50, col: 51, '1thess': 52, '1th': 52, '2thess': 53, '2th': 53, '1tim': 54, '1ti': 54, '2tim': 55, '2ti': 55, tit: 56, phm: 57, philem: 57, heb: 58, jas: 59, jam: 59, '1pet': 60, '1pe': 60, '2pet': 61, '2pe': 61, '1jn': 62, '1jo': 62, '1john': 62, '2jn': 63, '2john': 63, '3jn': 64, '3john': 64, jud: 65, rev: 66, re: 66, revelations: 66 };
+
+  function norm(s) { return String(s).toLowerCase().replace(/^(iii)\s*/, '3').replace(/^(ii)\s*/, '2').replace(/^(i)\s+/, '1').replace(/[^a-z0-9]/g, ''); }
+
+  function init(root) {
+    if (root.getAttribute('data-ready')) return; root.setAttribute('data-ready', '1');
+    var base = root.getAttribute('data-base'), site = root.getAttribute('data-site') || '';
+    load(base + 'index.json').then(function (idx) { build(root, base, idx, site); }).catch(function () {
+      root.innerHTML = '<p class="afgo-bible-load">The Bible texts could not be loaded. Please make sure the AFGO Bible plugin is active and its data folder is uploaded.</p>';
+    });
+  }
+
+  function build(root, base, idx, site) {
+    var HP = root.getAttribute('data-hash') || '#bible/', HPRE = new RegExp('^' + HP.replace(/[.*+?^${}()|[\]\\\/#]/g, '\\$&') + '([a-z]+)\\/(\\d+)\\/(\\d+)(?:\\/(\\d+)(?:-(\\d+))?)?$');
+    var names = idx.books, keys = {};
+    names.forEach(function (n, i) { keys[norm(n)] = i + 1; });
+    Object.keys(ALIAS).forEach(function (k) { keys[k] = ALIAS[k]; });
+    var vers = idx.versions, vmap = {}; vers.forEach(function (v) { vmap[v.id] = v; });
+
+    var st = { v: root.getAttribute('data-v') || 'kjv', b: parseInt(root.getAttribute('data-b'), 10) || 43, c: parseInt(root.getAttribute('data-c'), 10) || 1, cmp: '', fs: 1, sel: [] };
+    if (!vmap[st.v]) st.v = vers[0].id;
+    var saved = store('pos'); if (saved) { try { var p = JSON.parse(saved); if (vmap[p.v] && p.b >= 1 && p.b <= 66) { st.v = p.v; st.b = p.b; st.c = p.c || 1; if (p.cmp && vmap[p.cmp]) st.cmp = p.cmp; if (p.fs) st.fs = p.fs; } } catch (e) {} }
+
+    var vopts = vers.map(function (v) { return '<option value="' + v.id + '">' + h(v.abbr + ' - ' + v.name) + '</option>'; }).join('');
+    var bopts = '<optgroup label="Old Testament">' + names.slice(0, OT).map(function (n, i) { return '<option value="' + (i + 1) + '">' + h(n) + '</option>'; }).join('') + '</optgroup><optgroup label="New Testament">' + names.slice(OT).map(function (n, i) { return '<option value="' + (OT + i + 1) + '">' + h(n) + '</option>'; }).join('') + '</optgroup>';
+    root.innerHTML =
+      '<div class="ab-bar">' +
+      '<label class="ab-f"><span>Version</span><select class="ab-v">' + vopts + '</select></label>' +
+      '<label class="ab-f ab-fb"><span>Book</span><select class="ab-b">' + bopts + '</select></label>' +
+      '<label class="ab-f ab-fc"><span>Chapter</span><select class="ab-c"></select></label>' +
+      '<label class="ab-f ab-fg"><span>Go to</span><input class="ab-go" type="text" placeholder="John 3:16" aria-label="Go to a verse, for example John 3:16"></label>' +
+      '</div>' +
+      '<div class="ab-bar2">' +
+      '<label class="ab-f ab-fcmp"><span>Compare with</span><select class="ab-cmp"><option value="">None</option>' + vopts + '</select></label>' +
+      '<div class="ab-tools"><button type="button" class="ab-fs" data-d="-1" aria-label="Smaller text">A-</button><button type="button" class="ab-fs" data-d="1" aria-label="Larger text">A+</button></div>' +
+      '</div>' +
+      '<details class="ab-pick"><summary>Pick a chapter or verse</summary><div class="ab-chs" aria-label="Chapters"></div><div class="ab-vss" aria-label="Verses"></div></details>' +
+      '<article class="ab-read" tabindex="-1"><h2 class="ab-title"></h2><div class="ab-text" aria-live="polite"></div></article>' +
+      '<div class="ab-nav"><button type="button" class="ab-prev">&larr; Previous chapter</button><button type="button" class="ab-next">Next chapter &rarr;</button></div>' +
+      '<div class="ab-sel" hidden><span class="ab-selt"></span><button type="button" class="ab-copy">Copy</button><button type="button" class="ab-share">Share link</button><button type="button" class="ab-clear">Clear</button></div>' +
+      '<p class="ab-note">Tap a verse to select it. Versions shown are in the public domain.</p><div class="ab-toast" role="status"></div>';
+
+    var elV = $(root, '.ab-v'), elB = $(root, '.ab-b'), elC = $(root, '.ab-c'), elCmp = $(root, '.ab-cmp'), elGo = $(root, '.ab-go'),
+      elT = $(root, '.ab-text'), elTitle = $(root, '.ab-title'), elSel = $(root, '.ab-sel'), elPick = $(root, '.ab-pick'), elChs = $(root, '.ab-chs'), elVss = $(root, '.ab-vss');
+    if (window.matchMedia && window.matchMedia('(min-width:768px)').matches) elPick.setAttribute('open', '');
+
+    function toast(m) { var t = $(root, '.ab-toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 1800); }
+    function bookData(v, b) { return load(base + v + '/' + b + '.json'); }
+    function refText(sel) {
+      var s = sel.slice().sort(function (a, b) { return a - b; }), parts = [], i = 0;
+      while (i < s.length) { var j = i; while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++; parts.push(j > i ? s[i] + '-' + s[j] : '' + s[i]); i = j + 1; }
+      return names[st.b - 1] + ' ' + st.c + ':' + parts.join(',');
+    }
+    function setHash() {
+      var s = st.sel.slice().sort(function (a, b) { return a - b; });
+      var vs = s.length ? '/' + s[0] + (s.length > 1 ? '-' + s[s.length - 1] : '') : '';
+      try { history.replaceState(null, '', HP + st.v + '/' + st.b + '/' + st.c + vs); } catch (e) {}
+    }
+    function updateSel() {
+      var has = st.sel.length > 0; elSel.hidden = !has;
+      if (has) $(root, '.ab-selt').textContent = refText(st.sel) + ' (' + vmap[st.v].abbr + ')';
+      elT.querySelectorAll('.ab-vs').forEach(function (e) { e.classList.toggle('on', st.sel.indexOf(parseInt(e.getAttribute('data-n'), 10)) > -1); });
+      setHash();
+    }
+    function render(scrollV) {
+      elV.value = st.v; elB.value = st.b; elCmp.value = st.cmp;
+      var nc = idx.chapters[st.b - 1];
+      if (st.c > nc) st.c = nc; if (st.c < 1) st.c = 1;
+      var co = ''; for (var i = 1; i <= nc; i++) co += '<option value="' + i + '"' + (i === st.c ? ' selected' : '') + '>' + i + '</option>';
+      elC.innerHTML = co;
+      var cb = ''; for (var k = 1; k <= nc; k++) cb += '<button type="button" class="ab-chb' + (k === st.c ? ' cur' : '') + '" data-c="' + k + '">' + k + '</button>';
+      elChs.innerHTML = '<b>Chapters</b>' + cb;
+      root.style.setProperty('--ab-fs', st.fs + 'rem');
+      elTitle.textContent = names[st.b - 1] + ' ' + st.c;
+      elT.innerHTML = '<p class="ab-wait">Loading…</p>';
+      var jobs = [bookData(st.v, st.b)]; if (st.cmp && st.cmp !== st.v) jobs.push(bookData(st.cmp, st.b));
+      Promise.all(jobs).then(function (r) {
+        var a = r[0][st.c - 1] || [], b2 = r[1] ? (r[1][st.c - 1] || []) : null, n = Math.max(a.length, b2 ? b2.length : 0), html = '';
+        if (b2) {
+          html = '<div class="ab-row ab-head"><b>' + h(vmap[st.v].abbr) + '</b><b>' + h(vmap[st.cmp].abbr) + '</b></div>';
+          for (var i = 0; i < n; i++) html += '<div class="ab-row ab-vs" data-n="' + (i + 1) + '"><p><sup>' + (i + 1) + '</sup>' + h(a[i] || '') + '</p><p><sup>' + (i + 1) + '</sup>' + h(b2[i] || '') + '</p></div>';
+          elT.className = 'ab-text ab-two';
+        } else {
+          for (var j = 0; j < n; j++) html += '<span class="ab-vs" data-n="' + (j + 1) + '"><sup>' + (j + 1) + '</sup>' + h(a[j] || '') + '</span> ';
+          elT.className = 'ab-text';
+        }
+        elT.innerHTML = html;
+        var vb = ''; for (var m = 1; m <= n; m++) vb += '<button type="button" class="ab-vb" data-n="' + m + '">' + m + '</button>';
+        elVss.innerHTML = '<b>Verses</b>' + vb;
+        st.sel = st.sel.filter(function (x) { return x <= n; });
+        updateSel();
+        store('pos', JSON.stringify({ v: st.v, b: st.b, c: st.c, cmp: st.cmp, fs: st.fs }));
+        if (scrollV) { var e = elT.querySelector('[data-n="' + scrollV + '"]'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        document.title = names[st.b - 1] + ' ' + st.c + ' (' + vmap[st.v].abbr + ')' + (site ? ' - ' + site : '');
+      }).catch(function () { elT.innerHTML = '<p class="ab-wait">This chapter could not be loaded. Please check your connection and try again.</p>'; });
+    }
+    function go(b, c, sel, scrollTo) { st.b = b; st.c = c; st.sel = sel || []; render(scrollTo || (sel && sel[0])); }
+    function parseRef(txt) {
+      var m = String(txt).trim().match(/^(\d?\s*[a-zA-Z][a-zA-Z .]*?)\s*(\d+)?(?:\s*[:.]\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
+      if (!m) return null;
+      var key = norm(m[1]), b = keys[key];
+      if (!b) { var best = ''; Object.keys(keys).forEach(function (k) { if (k.indexOf(key) === 0 && key.length >= 3 && (!best || k.length < best.length)) best = k; }); b = best ? keys[best] : 0; }
+      if (!b) return null;
+      var c = m[2] ? parseInt(m[2], 10) : 1, v1 = m[3] ? parseInt(m[3], 10) : 0, v2 = m[4] ? parseInt(m[4], 10) : v1, sel = [];
+      if (v1) for (var i = v1; i <= Math.min(v2, v1 + 60); i++) sel.push(i);
+      return { b: b, c: Math.min(c, idx.chapters[b - 1]), sel: sel };
+    }
+    function fromHash() {
+      var m = location.hash.match(HPRE);
+      if (!m || !vmap[m[1]]) return false;
+      st.v = m[1]; st.b = parseInt(m[2], 10); st.c = parseInt(m[3], 10); st.sel = [];
+      if (m[4]) { var a = parseInt(m[4], 10), z = m[5] ? parseInt(m[5], 10) : a; for (var i = a; i <= Math.min(z, a + 60); i++) st.sel.push(i); }
+      return true;
+    }
+
+    elV.addEventListener('change', function () { st.v = elV.value; render(); });
+    elCmp.addEventListener('change', function () { st.cmp = elCmp.value; render(); });
+    elB.addEventListener('change', function () { go(parseInt(elB.value, 10), 1, []); });
+    elC.addEventListener('change', function () { go(st.b, parseInt(elC.value, 10), []); });
+    elGo.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return; var r = parseRef(elGo.value);
+      if (!r) { toast('Reference not found. Try John 3:16'); return; } go(r.b, r.c, r.sel); elGo.value = ''; elGo.blur();
+    });
+    elChs.addEventListener('click', function (e) { var b = e.target.closest('.ab-chb'); if (b) { go(st.b, parseInt(b.getAttribute('data-c'), 10), []); $(root, '.ab-read').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    elVss.addEventListener('click', function (e) { var b = e.target.closest('.ab-vb'); if (!b) return; var n = parseInt(b.getAttribute('data-n'), 10); st.sel = [n]; updateSel(); var t = elT.querySelector('[data-n="' + n + '"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    elT.addEventListener('click', function (e) {
+      var s = e.target.closest('.ab-vs'); if (!s) return; var n = parseInt(s.getAttribute('data-n'), 10), i = st.sel.indexOf(n);
+      if (i > -1) st.sel.splice(i, 1); else st.sel.push(n); updateSel();
+    });
+    root.addEventListener('click', function (e) {
+      var f = e.target.closest('.ab-fs');
+      if (f) { st.fs = Math.max(.85, Math.min(1.8, st.fs + parseInt(f.getAttribute('data-d'), 10) * .1)); root.style.setProperty('--ab-fs', st.fs + 'rem'); store('pos', JSON.stringify({ v: st.v, b: st.b, c: st.c, cmp: st.cmp, fs: st.fs })); }
+    });
+    function step(dir) {
+      var b = st.b, c = st.c + dir;
+      if (c < 1) { if (b === 1) return; b--; c = idx.chapters[b - 1]; } else if (c > idx.chapters[b - 1]) { if (b === 66) return; b++; c = 1; }
+      go(b, c, []); $(root, '.ab-read').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $(root, '.ab-prev').addEventListener('click', function () { step(-1); });
+    $(root, '.ab-next').addEventListener('click', function () { step(1); });
+    $(root, '.ab-clear').addEventListener('click', function () { st.sel = []; updateSel(); });
+    $(root, '.ab-copy').addEventListener('click', function () {
+      bookData(st.v, st.b).then(function (d) {
+        var s = st.sel.slice().sort(function (a, b) { return a - b; }), txt = s.map(function (n) { return d[st.c - 1][n - 1]; }).join(' ');
+        var out = '"' + txt + '" - ' + refText(st.sel) + ' (' + vmap[st.v].abbr + ')';
+        function ok() { toast('Copied'); }
+        if (navigator.clipboard) navigator.clipboard.writeText(out).then(ok, ok); else { var ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); }
+      });
+    });
+    $(root, '.ab-share').addEventListener('click', function () {
+      var u = location.href.split('#')[0] + location.hash;
+      if (navigator.share) navigator.share({ title: refText(st.sel), url: u }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('Link copied'); }); else toast(u);
+    });
+    window.addEventListener('hashchange', function () { if (fromHash()) render(st.sel[0]); });
+    var had = fromHash(); render(had && st.sel[0] ? st.sel[0] : 0);
+  }
+
+  function boot(force) { document.querySelectorAll('.afgo-bible').forEach(function (el) { if (force || !el.hasAttribute('data-lazy')) init(el); }); }
+  window.AFGOBible = { boot: boot };
+  if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', function () { boot(); });
+})();
+
+if(/^#\/?bible/.test(location.hash))AFGOBible.boot(true);
 </script>
 </body>
 </html>
